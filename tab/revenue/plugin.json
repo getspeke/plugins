@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "kind": "channelTab",
+  "id": "revenue",
+  "name": "Revenue",
+  "periods": [
+    {"value": "7d", "label": "Last 7 days"},
+    {"value": "30d", "label": "Last 30 days"}
+  ],
+  "blocks": [
+    {"type": "text", "text": "Settled payments by UTC date, including today. Amounts in US dollars."},
+    {"type": "kpi", "title": "Revenue", "key": "total", "format": "USD"},
+    {"type": "kpi", "title": "Payments", "key": "payments", "format": "integer"},
+    {"type": "kpi", "title": "Average payment", "key": "average", "format": "USD"},
+    {
+      "type": "barChart", "title": "Daily revenue", "key": "daily",
+      "columns": [
+        {"label": "Date", "format": "text"},
+        {"label": "Revenue", "format": "USD"}
+      ]
+    },
+    {
+      "type": "table", "title": "Revenue by plan", "key": "plans",
+      "columns": [
+        {"label": "Plan", "format": "text"},
+        {"label": "Payments", "format": "integer"},
+        {"label": "Revenue", "format": "USD"},
+        {"label": "Share", "format": "percent"}
+      ]
+    }
+  ]
+}

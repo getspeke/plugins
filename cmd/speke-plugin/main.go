@@ -50,7 +50,7 @@ func run(args []string) error {
 		return plugins.InitStarter(args[1])
 	}
 	if (len(args) != 2 || args[0] != "validate") && (len(args) != 3 || args[0] != "test") {
-		return errors.New("usage: speke-plugin init NEW_DIR | validate MANIFEST | test MANIFEST FIXTURE")
+		return errors.New("usage: speke-plugin init NEW_DIR | validate MANIFEST | test MANIFEST FIXTURE | tab ...")
 	}
 	data, err := os.ReadFile(args[1])
 	if err != nil {
@@ -90,7 +90,17 @@ func run(args []string) error {
 }
 
 func main() {
-	if err := run(os.Args[1:]); err != nil {
+	args := os.Args[1:]
+	var err error
+	if len(args) > 0 && args[0] == "tab" {
+		err = tabCommand(args[1:], os.Stdout)
+		if err == nil && len(args) > 1 && args[1] == "schema" {
+			return
+		}
+	} else {
+		err = run(args)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

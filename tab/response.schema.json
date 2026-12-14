@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Speke tab provider response v1",
+  "description": "Use DecodeResponse to verify the requested period, declared keys, column counts and cell formats.",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "period", "metrics", "tables"],
+  "properties": {
+    "version": {"const": 1},
+    "period": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"},
+    "metrics": {
+      "type": "object", "maxProperties": 12,
+      "propertyNames": {"$ref": "#/$defs/key"}, "additionalProperties": {"$ref": "#/$defs/number"}
+    },
+    "tables": {
+      "type": "object", "maxProperties": 12,
+      "propertyNames": {"$ref": "#/$defs/key"},
+      "additionalProperties": {
+        "type": "array", "maxItems": 100,
+        "items": {
+          "type": "array", "minItems": 1, "maxItems": 8,
+          "items": {"anyOf": [
+            {"type": "string", "maxLength": 256, "pattern": "^(?!.*[<>\\u0000-\\u001f\\u007f-\\u009f])(?=.*\\S)"},
+            {"$ref": "#/$defs/number"}
+          ]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "key": {"pattern": "^[a-z][a-z0-9_]{0,31}$"},
+    "number": {"type": "number", "minimum": -1000000000000, "maximum": 1000000000000}
+  }
+}
