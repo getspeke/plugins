@@ -1,0 +1,7 @@
+{
+  "url": "https://issues.example.com/tickets/42",
+  "lookup": "BUG-42",
+  "path": "/api/tickets/42",
+  "response": {"ticket": {"title": "Keyboard navigation", "state": "Open", "url": "https://issues.example.com/tickets/42"}},
+  "expect": {"title": "Keyboard navigation", "status": "Open", "link": "https://issues.example.com/tickets/42"}
+}

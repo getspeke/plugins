@@ -1,0 +1,11 @@
+{
+  "version": 1, "id": "confluence", "name": "Confluence Cloud",
+  "host": "{site}.atlassian.net", "apiHost": "{site}.atlassian.net", "auth": "basic",
+  "links": [
+    {"path": "/wiki/spaces/*/pages/{id}/**"},
+    {"path": "/wiki/pages/viewpage.action", "query": "pageId"},
+    {"path": "/wiki/viewpage.action", "query": "pageId"}
+  ],
+  "identifier": "number", "get": "/wiki/api/v2/pages/{id}",
+  "card": {"title": "title"}
+}
