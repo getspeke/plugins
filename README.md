@@ -1,8 +1,20 @@
 # Speke plugins
 
-Build a Speke card from a service URL and a JSON response. The kit includes an offline CLI, a Go package, an issue tracker starter and the Confluence Cloud and incident.io plugins. Plugins are JSON data. The CLI reads local files, needs no credentials and makes no service requests.
+Build a Speke card or a [native channel tab](tab/README.md) from a JSON response. The kit includes an offline CLI, a Go package, an issue tracker starter and the Confluence Cloud and incident.io plugins. Plugins are JSON data. The CLI reads local files, needs no credentials and makes no service requests.
 
-## Try a plugin
+## Add a Revenue tab to #data
+
+Use Go 1.25.7 or later from a clone of this repository. Run these commands without a database, credentials or a running Speke server.
+
+```sh
+go run ./cmd/speke-plugin tab init my-revenue
+go run ./cmd/speke-plugin tab validate my-revenue/plugin.json
+go run ./cmd/speke-plugin tab test my-revenue/plugin.json my-revenue/fixture.json
+```
+
+The [author guide](tab/README.md) covers the UI library, JSON schemas, Go types and agent handoff. The [separate example provider](examples/revenue/README.md) runs a synthetic PostgreSQL ledger and serves authenticated metrics. The CLI only checks local files. Installation requires a Speke host with channel tab support and owner approval.
+
+## Try a card plugin
 
 Use Go 1.25.7 or later. Install the CLI with the Go toolchain and put its binary directory on your PATH.
 
@@ -36,7 +48,7 @@ After cloning, the build and tests work offline with the Go toolchain installed.
 | [Confluence Cloud](catalog/confluence.json) · [fixture](fixtures/confluence.json) | Site `team` selects `team.atlassian.net`. A page URL captures page 42 and returns its title. Query links such as `/wiki/viewpage.action?pageId=42` also work. |
 | [incident.io](catalog/incident-io.json) · [fixture](fixtures/incident-io.json) | `INC-123` selects incident 123. Only public incidents qualify. The card includes a permalink, reference, status and severity. The optional declaration action requires separate approval in Speke. |
 
-## Author a v1 plugin
+## Author a v1 card plugin
 
 Start with [plugin.json](starter/plugin.json). Give your plugin a unique ID, replace the example host in both files with your service hostname, and describe the URL pattern, GET path and response fields.
 
@@ -59,7 +71,7 @@ Start with [plugin.json](starter/plugin.json). Give your plugin a unique ID, rep
 
 Update the fixture with a synthetic `url`, the exact expected GET `path`, a sample `response` object and the full expected card in `expect`. Add `lookup` to check a reference against the URL or `site` for a site template. Run both commands after each edit. The fixture tests reads only. Verify permissions, service behavior and confirmed writes separately in a dedicated test environment.
 
-## Use the Go package
+## Use the Go card package
 
 Import `github.com/getspeke/plugins`. Use `Parse` for custom JSON, then `Resolve` to enforce the host rules or select a shipped definition by ID. `Catalog` and `StarterManifest` return independent copies.
 
@@ -79,3 +91,5 @@ go vet ./...
 go test -count=1 -race ./...
 go build ./...
 ```
+
+For both modules, schema checks and the disposable provider test, run `./scripts/check.sh` with Go, a C compiler for race detection, Bash, Docker, OpenSSL and [uv](https://docs.astral.sh/uv/). The checks may download the example database driver, PostgreSQL image and Python schema validator. The SDK and CLI build independently with the Go standard library.
