@@ -1,0 +1,11 @@
+{
+  "url": "https://app.incident.io/incidents/123",
+  "lookup": "INC-123",
+  "path": "/v2/incidents/123",
+  "response": {"incident": {
+    "name": "Elevated errors", "visibility": "public", "reference": "INC-123",
+    "severity": {"name": "Major"}, "incident_status": {"name": "Investigating"},
+    "permalink": "https://app.incident.io/incidents/123"
+  }},
+  "expect": {"title": "Elevated errors", "reference": "INC-123", "status": "Investigating", "severity": "Major", "link": "https://app.incident.io/incidents/123"}
+}

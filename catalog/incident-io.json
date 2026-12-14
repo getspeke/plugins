@@ -1,0 +1,16 @@
+{
+  "version": 1, "id": "incident-io", "name": "incident.io",
+  "host": "app.incident.io", "apiHost": "api.incident.io", "auth": "bearer",
+  "links": [{"path": "/incidents/{id}"}, {"path": "/*/incidents/{id}"}],
+  "identifier": "alphanumeric", "prefix": "INC-", "get": "/v2/incidents/{id}",
+  "require": {"incident.visibility": "public"},
+  "card": {
+    "title": "incident.name", "reference": "incident.reference",
+    "status": "incident.incident_status.name", "severity": "incident.severity.name",
+    "link": "incident.permalink"
+  },
+  "create": {
+    "label": "Declare incident", "path": "/v2/incidents",
+    "body": {"name": "{title}", "visibility": "public", "idempotency_key": "{key}"}
+  }
+}

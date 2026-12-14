@@ -1,0 +1,7 @@
+{
+  "version": 1, "id": "issues", "name": "Issue tracker",
+  "host": "issues.example.com", "apiHost": "issues.example.com", "auth": "bearer",
+  "links": [{"path": "/tickets/{id}"}],
+  "identifier": "number", "prefix": "BUG-", "get": "/api/tickets/{id}",
+  "card": {"title": "ticket.title", "status": "ticket.state", "link": "ticket.url"}
+}
